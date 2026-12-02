@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="EJERCICIO1-APP-NUTRICION/EJERCICIO1-APP-NUTRICION.csproj" Id="ed4c9272-4c1b-4729-ae64-be82442dd5cc" />
+  <Project Path="EJERCICIO1-BibliotecaIMC/EJERCICIO1-BibliotecaIMC.csproj" Id="e1628f3c-2b12-4582-8a01-e4b3cd24540f" />
+  <Project Path="EJERCICIO2-AgenciaViajes/EJERCICIO2-AgenciaViajes.csproj" Id="068626fd-12b2-4c24-951e-999ff7c014f6">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

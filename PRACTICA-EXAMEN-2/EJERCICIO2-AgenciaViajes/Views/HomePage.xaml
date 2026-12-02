@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EJERCICIO2_AgenciaViajes.Views.HomePage"
+             xmlns:views="clr-namespace:EJERCICIO2_AgenciaViajes.Views"
+             >
+    <!-- xmlns:models="clr-namespace:EJERCICIO2_AgenciaViajes.Models"-->
+    <ScrollView>
+        <VerticalStackLayout BackgroundColor="LightCyan" Padding="15" Spacing="10">
+            <Label Text="VIAJES SUBETICA"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1B4F72"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
+
+            <Image Source="portada_viajes.png"
+                   HeightRequest="120"/>
+
+            <Picker x:Name="PickerDestiny" Title="Destino" BackgroundColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Roma(300€)</x:String>
+                        <x:String>Paris(350€)</x:String>
+                        <x:String>Londres(400€)</x:String>
+                        <x:String>Lisboa(250€)</x:String>
+                        <x:String>Berlin(320€)</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Viajeros: "
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"/>
+
+                <Stepper x:Name="StepViajeros" Minimum="1" Maximum="10" 
+                         Increment="1" Value="2"
+                         ValueChanged="StepViajeros_ValueChanged"/>
+
+                <Label Text="2"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       x:Name="LblStepper"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Extras"/>
+
+            <HorizontalStackLayout>
+                <CheckBox  x:Name="ChkInsurance"/>
+                <Label Text="Seguro de viaje (+20€ por persona)" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <CheckBox  x:Name="ChkGuide"/>
+                <Label Text="Guia turistico (+15€ por persona)" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <Label Text="Hotel incluido (+100€ por persona)" VerticalOptions="Center"/>
+                <Switch  x:Name="SwHotel"/>
+            </HorizontalStackLayout>
+            
+            <!-- Botones y panel -->
+
+            <Button x:Name="BtnCalc"
+                    Text="Calcular presupuesto"
+                    BackgroundColor="DodgerBlue"
+                    TextColor="White"
+                    Clicked="BtnCalc_Clicked"/>
+
+            <Border x:Name="PanelCost" BackgroundColor="White"
+                    StrokeShape="RoundRectangle 10" Padding="10"
+                    IsVisible="False">
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Presupuesto" 
+                           FontAttributes="Bold"/>
+                    <Label x:Name="LblDestiny" Text="Destino"/>
+                    <Label x:Name="LblTravelers" Text="Viajeros"/>
+                    <Label x:Name="LblExtras" Text="Extras"/>
+                    
+                    <Label x:Name="LblTotal" Text="Total:" FontSize="Large"
+                           FontAttributes="Bold"/>
+
+                    <Button x:Name="BtnClose" Text="Cerrar"
+                            BackgroundColor="Red" TextColor="White"
+                            Clicked="BtnClose_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Button x:Name="BtnOff"
+                    Text="Ir a ofertaas"
+                    BackgroundColor="ForestGreen"
+                    TextColor="White"
+                    Clicked="BtnOff_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

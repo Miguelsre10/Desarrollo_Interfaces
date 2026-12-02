@@ -22,5 +22,11 @@ namespace UD1_EjercicioSubirNota_01
             GestionClientes gestionClientes = new GestionClientes();
             gestionClientes.ShowDialog();
         }
+
+        private void LlbActiv_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            GestionActividades gestionActividades = new GestionActividades();
+            gestionActividades.ShowDialog();
+        }
     }
 }

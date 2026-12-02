@@ -64,6 +64,7 @@
             this.LlbActiv.TabIndex = 5;
             this.LlbActiv.TabStop = true;
             this.LlbActiv.Text = "ACTIVIDADES DEPORTIVAS";
+            this.LlbActiv.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.LlbActiv_LinkClicked);
             // 
             // LlbReserv
             // 
