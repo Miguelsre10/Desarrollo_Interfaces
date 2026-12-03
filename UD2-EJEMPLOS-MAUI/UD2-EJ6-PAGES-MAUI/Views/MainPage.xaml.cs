@@ -10,8 +10,16 @@
 
         private async void IBtnTyre_Clicked(object sender, EventArgs e)
         {
+            //Con shell
             //navegamos hacia la página de neumáticos
             await Shell.Current.GoToAsync(nameof(Views.TyrePage));
+
+            // Navegar a TyrePAge usando la ruta registrada en Maiu Program
+            //await Shell.Current.GoToAsync("paginaRuedas");
+
+
+            // Con navigation
+            // await Navigation.PushAsync(new TyrePage());
         }
 
         private async void IBtnDate_Clicked(object sender, EventArgs e)

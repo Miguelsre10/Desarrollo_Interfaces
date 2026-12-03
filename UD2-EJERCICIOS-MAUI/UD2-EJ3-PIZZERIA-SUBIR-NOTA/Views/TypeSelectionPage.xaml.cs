@@ -30,7 +30,8 @@ public partial class TypeSelectionPage : ContentPage
 			pizza.Tipo = (string)TypePicker.SelectedItem;
 			pizza.Cantidad = (int)Slider_Cantidad.Value;
 
-			// Navegar a PersonalizationPage usando la ruta registrada
+			// Navegar a PersonalizationPage usando la ruta registrada en Maiu Program
+
 			await Shell.Current.GoToAsync("personalization");
 
 			isNavigating = false;

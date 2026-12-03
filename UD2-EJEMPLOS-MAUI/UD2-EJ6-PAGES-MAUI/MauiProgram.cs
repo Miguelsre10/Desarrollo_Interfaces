@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using UD2_EJ6_PAGES_MAUI.Views;
 
 namespace UD2_EJ6_PAGES_MAUI
 {
@@ -15,8 +16,11 @@ namespace UD2_EJ6_PAGES_MAUI
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            //registrar rutas
+            Routing.RegisterRoute("paginaRuedas", typeof(TyrePage));
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
