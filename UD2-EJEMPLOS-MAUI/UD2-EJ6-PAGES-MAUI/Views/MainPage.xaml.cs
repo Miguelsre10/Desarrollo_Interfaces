@@ -20,6 +20,7 @@
 
             // Con navigation
             // await Navigation.PushAsync(new TyrePage());
+            // popAsync();
         }
 
         private async void IBtnDate_Clicked(object sender, EventArgs e)

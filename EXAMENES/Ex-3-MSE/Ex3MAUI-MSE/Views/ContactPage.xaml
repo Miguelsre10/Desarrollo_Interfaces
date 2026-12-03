@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ex3MAUI_MSE.Views.ContactPage"
+             BackgroundColor="Moccasin">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <Label Text="Contactanos!" FontAttributes="Bold" FontSize="24"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+
+
+            <Label Text="Nombre"/>
+            <Entry x:Name="TxtbNombre" Placeholder="Introduce tu nombre"
+                   BackgroundColor="White"/>
+            
+            
+            <Label Text="Nombre"/>
+            <Entry x:Name="TxtbEmail" Placeholder="Introduce tu correo" Keyboard="Email"
+                   BackgroundColor="White"/>
+
+            <Label Text="Mensaje" />
+            <Entry x:Name="TxtbMensaje" HeightRequest="300" 
+                   Placeholder="Introduce tu mensaje aqui" VerticalTextAlignment="Start"
+                   BackgroundColor="White"/>
+
+
+            <Button x:Name="BtnSend" Text="Enviar" BackgroundColor="LightSeaGreen" Clicked="BtnSend_Clicked"/>
+            
+            <Button x:Name="BtnVovler" Text="Volver" BackgroundColor="Gray" Clicked="BtnVovler_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Ex3MAUI-MSE/Ex3MAUI-MSE.csproj" Id="73686e4d-0faa-4e8d-9f95-edaf49be2704">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Ex3WF-MSE/Ex3WF-MSE.csproj" Id="e353afc4-212a-4124-bb8d-e0d4aac8a4c7" />
+  <Project Path="LibraryDNI-MSE/LibraryDNI-MSE.csproj" Id="8cdf59d0-6231-42b7-a10d-ea6431421019" />
+</Solution>

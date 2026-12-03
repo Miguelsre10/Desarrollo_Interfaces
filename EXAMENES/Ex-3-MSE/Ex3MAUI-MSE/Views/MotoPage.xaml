@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ex3MAUI_MSE.Views.MotoPage"
+             xmlns:models="clr-namespace:Ex3MAUI_MSE.Models"
+             
+             BackgroundColor="Moccasin">
+
+    <ScrollView>
+
+        <VerticalStackLayout Spacing="10" Padding="10">
+            <Label Text="Listado de motos a la venta" FontAttributes="Bold" FontSize="30"/>
+
+            <CarouselView ItemsSource="{Binding ListMotos}"
+                      IndicatorView="MyIndicatorView"
+                      CurrentItem="{Binding SelectedMoto}">
+
+                <CarouselView.ItemTemplate>
+                    <!-- Para conectar el xaml con la clase Toy -->
+                    <DataTemplate x:DataType="models:Moto">
+                        <Border StrokeShape="RoundRectangle 10" StrokeThickness="2">
+                            <VerticalStackLayout BackgroundColor="White" Spacing="5" HeightRequest="350">
+                                <Label Text="{Binding nombre}" HorizontalOptions="Center" FontAttributes="Bold" FontSize="20"/>
+                                <Image Source="{Binding foto}" Aspect="AspectFit" HeightRequest="200"/>
+                                <HorizontalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Precio: "  VerticalOptions="Center"/>
+                                    <Label Text="{Binding precio, StringFormat='{0}€'}"  VerticalOptions="Center" TextColor="Green"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <IndicatorView x:Name="MyIndicatorView" HorizontalOptions="Center"
+                       IndicatorColor="Black"
+                       SelectedIndicatorColor="Blue"/>
+
+
+            <Button x:Name="BtnMoto" Text="Seleccionar Moto" BackgroundColor="CadetBlue" Clicked="BtnMoto_Clicked"/>
+
+            <Button x:Name="BtnVovler" Text="Volver" BackgroundColor="Gray" Clicked="BtnVovler_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+    
+</ContentPage>

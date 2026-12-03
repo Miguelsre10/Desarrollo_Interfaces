@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ex3MAUI_MSE.Views.HomePage"
+             BackgroundColor="Moccasin">
+    
+    <ScrollView Padding="10,0,10,0">
+
+        <VerticalStackLayout Spacing="10">
+
+            <VerticalStackLayout BackgroundColor="MediumSeaGreen" Spacing="5" Padding="10">
+                <Label Text="MOSTOS DEL SUR S.A." FontSize="40" 
+                    HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                <Image Source="portada_motos.jpg" HeightRequest="100" WidthRequest="200" 
+                    Aspect="AspectFill"/>
+
+                <Label Text="¿Cuál es tu proxima moto?" HorizontalOptions="Center"/>
+
+
+                <!-- PICKER DE MOTO -->
+
+                <Picker x:Name="PickerMoto" BackgroundColor="White" Title="Marca y Modelo">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Honda CB500F</x:String>
+                            <x:String>Yamaha MT-07</x:String>
+                            <x:String>Kawasaki Ninja 400</x:String>
+                            <x:String>Suzuki GSX-S750</x:String>
+                            <x:String>BMW S1000RR</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+
+                <!-- PICKER DE PROVINCIA -->
+
+                <Picker x:Name="PickerProvincia" BackgroundColor="White" Title="Provincia">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Jaén</x:String>
+                            <x:String>Córdoba</x:String>
+                            <x:String>Sevilla</x:String>
+                            <x:String>Huelva</x:String>
+                            <x:String>Cádiz</x:String>
+                            <x:String>Málaga</x:String>
+                            <x:String>Granada</x:String>
+                            <x:String>Almería</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+
+                <!--   RADIO BUTTONS DE MOTOR  -->
+
+                <Label Text="Tipo de motor"/>
+
+                <HorizontalStackLayout>
+                    <RadioButton x:Name="RbtnGasolina" GroupName="RbtGroupMotor" VerticalOptions="Center"/>
+                    <Label Text="Gasolina" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <RadioButton x:Name="RbtnElectrica" GroupName="RbtGroupMotor" VerticalOptions="Center"/>
+                    <Label Text="Electrica" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <RadioButton x:Name="RbtnHibrida" GroupName="RbtGroupMotor" VerticalOptions="Center"/>
+                    <Label Text="Hibrida" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                
+            </VerticalStackLayout>
+            
+            
+            <!-- Botones y panel -->
+
+            <Button x:Name="BtnDatosMoto"
+                Text="Mostrar Datos Moto"
+                BackgroundColor="DodgerBlue"
+                TextColor="White"
+                Clicked="BtnDatosMoto_Clicked"/>
+            
+
+            <Border x:Name="PanelDatosMoto" 
+                    BackgroundColor="White" 
+                    StrokeShape="RoundRectangle 10" 
+                    Padding="10"
+                    IsVisible="False">
+                
+                <VerticalStackLayout>
+                    <Label Text="Datos seleccinados" FontSize="16" FontAttributes="Bold" />
+                    <Label x:Name="LblModelo" Text="Modelo: " />
+                    <Label x:Name="LblProvincia" Text="Provincia: " />
+                    <Label x:Name="LblMotor" Text="Tipo de Motor: " />
+
+                    <Button x:Name="BtnClose" Text="Cerrar"
+                            BackgroundColor="Red" TextColor="White"
+                            Clicked="BtnClose_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+            
+            
+            <Button x:Name="BtnVender" Text="Ir a Vender" 
+                    BackgroundColor="ForestGreen" TextColor="White"
+                    Clicked="BtnVender_Clicked"/>
+            
+            
+            <Button x:Name="BtnContacto" Text="Ir a Contacto" 
+                    BackgroundColor="Goldenrod" TextColor="White"
+                    Clicked="BtnContacto_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>
