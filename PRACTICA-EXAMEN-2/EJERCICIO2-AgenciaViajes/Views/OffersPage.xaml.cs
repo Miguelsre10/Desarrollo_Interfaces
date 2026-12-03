@@ -19,20 +19,18 @@ public partial class OffersPage : ContentPage
         BindingContext = this;
 	}
 
-    private async void OnOfertaSeleccionada(object sender, SelectionChangedEventArgs e)
-    {
-        var offer = (Offer)e.CurrentSelection[0];
-        if (offer != null)
-        {
-            await DisplayAlertAsync(offer.Destiny, $"Destino: {offer.Destiny}\n" +
-                $"Precio: {offer.Price} €\n" +
-                $"Precio por dia: {offer.DailyPrice:F2} €", 
-                "OK");
-        }
-        
-    }
 
     /*
+    private async void OnOfertaSeleccionada(object sender, SelectionChangedEventArgs e)
+    {
+        await DisplayAlertAsync(offer.Destiny, $"Destino: {offer.Destiny}\n" +
+            $"Precio: {offer.Price} €\n" +
+            $"Precio por dia: {offer.DailyPrice:F2} €", 
+            "OK");
+    }
+    */
+
+    
     // este cumple con el enunciado:
     // Al tocar una oferta (selección del CollectionView) se muestra un mensaje con el
     // destino, el precio y el precio por día (con 2 decimales), y después se quita la selección
@@ -40,17 +38,19 @@ public partial class OffersPage : ContentPage
 
     private async void OnOfertaSeleccionada(object? sender, SelectionChangedEventArgs e)
     {
-        var oferta = (Oferta)e.CurrentSelection[0];
+        // evita la excepción al quitar la selección
+        if (e.CurrentSelection.Count == 0) return;
 
-        await DisplayAlertAsync(oferta.Destino,
-            $"Destino: {oferta.Destino}\n" +
-            $"Precio: {oferta.Precio} €\n" +
-            $"Precio por día: {oferta.PrecioPorDia:F2} €",
-            "OK");
+        var offer = (Offer)e.CurrentSelection[0];
+
+        await DisplayAlertAsync(offer.Destiny, $"Destino: {offer.Destiny}\n" +
+                $"Precio: {offer.Price} €\n" +
+                $"Precio por dia: {offer.DailyPrice:F2} €",
+                "OK");
 
         collection.SelectedItem = null; // quita la selección
     }
-    */
+    
 
     private async void BtnReturn_Clicked(object sender, EventArgs e)
     {

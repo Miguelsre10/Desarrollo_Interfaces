@@ -4,7 +4,7 @@
              x:Class="EJERCICIO2_AgenciaViajes.Views.OffersPage"
              xmlns:models="clr-namespace:EJERCICIO2_AgenciaViajes.Models"
              >
-    <VerticalStackLayout>
+    <VerticalStackLayout Padding="10" Spacing="10">
         <Label 
             Text="Ofertas de Viaje"
             FontSize="28" TextColor="Black"
@@ -15,15 +15,20 @@
         <CollectionView x:Name="collection" ItemsSource="{Binding Offers}"
                         SelectionMode="Single" SelectionChanged="OnOfertaSeleccionada">
 
+            <!--Espacio entre elementos del collection view | entre el contenido del item template-->
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+            
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Offer">
 
                     <Border BackgroundColor="White" Padding="10"
                             StrokeShape="RoundRectangle 10">
 
-                        <Grid>
+                        <Grid ColumnSpacing="10">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
@@ -38,7 +43,7 @@
 
                                 <Label Text="{Binding Destiny}" FontSize="20"/>
                                 <Label Text="{Binding Price, StringFormat='{0}€'}"/>
-                                <Label Text="{Binding Destiny, StringFormat='{0} dias'}" TextColor="Grey"/>
+                                <Label Text="{Binding Days, StringFormat='{0} dias'}" TextColor="Grey"/>
 
                             </VerticalStackLayout>
 
