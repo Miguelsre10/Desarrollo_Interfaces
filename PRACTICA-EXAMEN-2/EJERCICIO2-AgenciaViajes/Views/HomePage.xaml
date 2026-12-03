@@ -17,6 +17,8 @@
             <Image Source="portada_viajes.png"
                    HeightRequest="120"/>
 
+            <!-- Eleccion de destino -->
+            
             <Picker x:Name="PickerDestiny" Title="Destino" BackgroundColor="White">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
@@ -29,6 +31,7 @@
                 </Picker.ItemsSource>
             </Picker>
 
+            <!-- Numero de Viajeros -->
 
             <HorizontalStackLayout Spacing="10">
                 <Label Text="Viajeros: "
@@ -45,6 +48,8 @@
                        x:Name="LblStepper"/>
             </HorizontalStackLayout>
 
+        <!-- Extras -->
+            
             <Label Text="Extras"/>
 
             <HorizontalStackLayout>

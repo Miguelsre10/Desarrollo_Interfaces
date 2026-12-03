@@ -31,6 +31,7 @@ public partial class HomePage : ContentPage
 
         //cogemos el preicon del destino de la lista
         var precio_persona = pricesDestiny[PickerDestiny.SelectedIndex];
+        /*
         var extras = "";
 
         if (ChkInsurance.IsChecked)
@@ -53,6 +54,28 @@ public partial class HomePage : ContentPage
         {
             extras = "Ninguno";
         }
+        */
+
+
+        // de esta forma podemos añadir comas entre los extras y no queda un espacio en blanco al final
+        var extras_v = new List<string>();
+
+        if (ChkInsurance.IsChecked) {
+            precio_persona += 20;
+            extras_v.Add("Seguro"); 
+        }
+        if (ChkGuide.IsChecked) { 
+            precio_persona += 15;
+            extras_v.Add("Guía"); 
+        }
+        if (SwHotel.IsToggled) { 
+            precio_persona += 100;
+            extras_v.Add("Hotel"); 
+        }
+
+        var extras = string.Join(", ",extras_v);
+
+        
 
         //viajeros toatales
         var total_travelers = (int)StepViajeros.Value;
